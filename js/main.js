@@ -1,4 +1,6 @@
 /*==================== SHOW NAVBAR ====================*/
+const menuIcon = (el) => (el ? el.querySelector(".bx") || el : null)
+
 const showMenu = (headerToggle, navbarId) => {
     const toggleBtn = document.getElementById(headerToggle),
           nav = document.getElementById(navbarId)
@@ -6,7 +8,9 @@ const showMenu = (headerToggle, navbarId) => {
     if (toggleBtn && nav) {
         toggleBtn.addEventListener('click', () => {
             nav.classList.toggle('show-menu')
-            toggleBtn.classList.toggle('bx-x')
+            const icon = menuIcon(toggleBtn)
+            if (icon) icon.classList.toggle('bx-x')
+            toggleBtn.setAttribute('aria-expanded', nav.classList.contains('show-menu') ? 'true' : 'false')
         })
     }
 }
@@ -31,7 +35,9 @@ const navLinks = document.querySelectorAll("#navbar a[href^='#']:not([href='#'])
 navLinks.forEach(link => {
     link.addEventListener("click", () => {
         nav.classList.remove("show-menu");
-        toggleBtn.classList.remove("bx-x"); 
+        const icon = menuIcon(toggleBtn);
+        if (icon) icon.classList.remove("bx-x");
+        if (toggleBtn) toggleBtn.setAttribute("aria-expanded", "false");
     });
 });
 
@@ -39,7 +45,8 @@ navLinks.forEach(link => {
 /*==================== DROPDOWN ====================*/
 document.querySelectorAll(".nav__dropdown > .nav__link").forEach(link => {
     link.addEventListener("click", (e) => {
-        e.preventDefault(); 
+        e.preventDefault();
+        link.parentElement.classList.toggle("is-open");
     });
 });
 /*==================== REVEAL PROJECT TITTLE ====================*/
