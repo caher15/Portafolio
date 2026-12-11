@@ -1,16 +1,21 @@
 /*==================== SHOW NAVBAR ====================*/
 const menuIcon = (el) => (el ? el.querySelector(".bx") || el : null)
 
+const setMenuIcon = (icon, open) => {
+    if (!icon) return
+    icon.classList.toggle("bx-menu", !open)
+    icon.classList.toggle("bx-x", open)
+}
+
 const showMenu = (headerToggle, navbarId) => {
     const toggleBtn = document.getElementById(headerToggle),
           nav = document.getElementById(navbarId)
     
     if (toggleBtn && nav) {
         toggleBtn.addEventListener('click', () => {
-            nav.classList.toggle('show-menu')
-            const icon = menuIcon(toggleBtn)
-            if (icon) icon.classList.toggle('bx-x')
-            toggleBtn.setAttribute('aria-expanded', nav.classList.contains('show-menu') ? 'true' : 'false')
+            const open = nav.classList.toggle('show-menu')
+            setMenuIcon(menuIcon(toggleBtn), open)
+            toggleBtn.setAttribute('aria-expanded', open ? 'true' : 'false')
         })
     }
 }
@@ -35,8 +40,10 @@ const navLinks = document.querySelectorAll("#navbar a[href^='#']:not([href='#'])
 navLinks.forEach(link => {
     link.addEventListener("click", () => {
         nav.classList.remove("show-menu");
-        const icon = menuIcon(toggleBtn);
-        if (icon) icon.classList.remove("bx-x");
+        document.querySelectorAll(".nav__dropdown.is-open").forEach((item) => {
+            item.classList.remove("is-open");
+        });
+        setMenuIcon(menuIcon(toggleBtn), false);
         if (toggleBtn) toggleBtn.setAttribute("aria-expanded", "false");
     });
 });
