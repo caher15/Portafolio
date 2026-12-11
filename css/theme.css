@@ -101,6 +101,7 @@ body::before {
     background: transparent;
     cursor: pointer;
     touch-action: none;
+    overflow: visible;
 }
 
 .theme-pull__inner {
@@ -118,6 +119,12 @@ body::before {
     width: 8px;
     height: 46px;
     background: radial-gradient(circle at 50% 4px, var(--cord-bead) 2.1px, transparent 2.5px) center top / 8px 8px repeat-y;
+    transform-origin: top center;
+}
+
+.theme-pull:hover .theme-pull__cord,
+.theme-pull:focus-visible .theme-pull__cord {
+    animation: cord-sway 1.35s ease-in-out infinite;
 }
 
 .theme-pull__capsule {
@@ -127,6 +134,56 @@ body::before {
     border-radius: 7px;
     background: linear-gradient(90deg, #7c868f 0%, #f5f7f8 42%, #9aa3ab 58%, #5c656d 100%);
     box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.28), 0 1px 2px rgba(0, 0, 0, 0.25);
+}
+
+.theme-pull__capsule::before {
+    content: "";
+    position: absolute;
+    inset: -9px -8px;
+    border: 1.5px solid #e23d32;
+    border-radius: 50%;
+    opacity: 0;
+    transform: scale(0.82);
+    transition: opacity 0.25s ease, transform 0.35s ease;
+    pointer-events: none;
+}
+
+.theme-pull:hover .theme-pull__capsule::before,
+.theme-pull:focus-visible .theme-pull__capsule::before {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.theme-pull__label {
+    position: absolute;
+    left: 36px;
+    bottom: 2px;
+    color: var(--text);
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    line-height: 1;
+    white-space: nowrap;
+    opacity: 0;
+    transform: translateX(-6px);
+    transition: opacity 0.25s ease, transform 0.3s ease;
+    pointer-events: none;
+}
+
+[data-theme="dark"] .theme-pull__label::before {
+    content: "DARK MODE";
+}
+
+[data-theme="light"] .theme-pull__label::before {
+    content: "LIGHT MODE";
+}
+
+.theme-pull:hover .theme-pull__label,
+.theme-pull:focus-visible .theme-pull__label {
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
 }
 
 .theme-pull__capsule::after {
@@ -157,10 +214,23 @@ body::before {
     100% { transform: translateY(0); }
 }
 
+@keyframes cord-sway {
+    0%, 100% {
+        transform: translateY(0) rotate(0deg);
+        background-position: center 0;
+    }
+    50% {
+        transform: translateY(4px) rotate(1.6deg);
+        background-position: center 5px;
+    }
+}
+
 @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
 
     .theme-pull.is-pulling .theme-pull__inner,
+    .theme-pull:hover .theme-pull__cord,
+    .theme-pull:focus-visible .theme-pull__cord,
     .projects-title span,
     .projects-vector__line1::before,
     .projects-vector__line2::before {
