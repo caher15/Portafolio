@@ -76,7 +76,7 @@ body::before {
 .bg-tokens {
     position: fixed;
     inset: 0;
-    z-index: 1;
+    z-index: 0;
     display: block;
     width: 100%;
     height: 100%;
@@ -86,7 +86,7 @@ body::before {
 .main-container,
 .footer {
     position: relative;
-    z-index: 2;
+    z-index: 1;
 }
 
 .theme-pull {
@@ -171,4 +171,79 @@ body::before {
         opacity: 1;
         transform: none;
     }
+}
+
+/* Loaded after style.css so these beat the previous sheet. */
+html,
+body {
+    background-color: var(--bg);
+    background-image:
+        linear-gradient(var(--grid-line) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+    background-size: 52px 52px;
+    background-attachment: fixed;
+    color: var(--text);
+}
+
+.background,
+.main-container,
+.main-info-container {
+    background-color: transparent;
+    background-image: none;
+    color: var(--text);
+}
+
+.header {
+    height: var(--header-height);
+    background-color: var(--header-bg);
+    background-image: none;
+    box-shadow: none;
+}
+
+.header__container {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    height: 100%;
+}
+
+.main-info-container,
+.main-info-content,
+.main-info-content h2,
+.hero-role,
+.info-intro--title,
+.info-intro--title p,
+.projects-card-info,
+.projects-card-info h3,
+.projects-card-info p,
+.tech-list li,
+.footer,
+.footer-container,
+.footer-container h3,
+.footer-container p {
+    color: var(--text);
+}
+
+.hero-kicker__label,
+.hero-kicker__meta,
+.card-info p,
+.footer-copy {
+    color: var(--muted);
+}
+
+.social-card,
+.social-card.email,
+.social-card.leetcode,
+.social-card.github,
+.social-card.linkedin {
+    background-color: var(--panel);
+    background-image: none;
+    color: var(--text);
+    border: 1px solid var(--line);
+    box-shadow: none;
+}
+
+.social-card h3,
+.card-info h3 {
+    color: var(--text);
 }

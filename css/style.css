@@ -69,18 +69,10 @@ button:focus-visible {
     width: 100%;
     height: var(--header-height);
     z-index: 100;
-    background: transparent;
-}
-
-.header::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background: var(--header-bg);
+    background-color: var(--header-bg);
+    background-image: none;
     border-bottom: 1px solid var(--line);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
+    box-shadow: none;
 }
 
 .header__container {
@@ -88,6 +80,7 @@ button:focus-visible {
     z-index: 1;
     display: flex;
     align-items: center;
+    justify-content: flex-start;
     gap: 0.75rem;
     height: 100%;
     max-width: 1240px;
@@ -97,6 +90,10 @@ button:focus-visible {
 
 .header__logo {
     display: none;
+    flex: none;
+    height: 26px;
+    width: auto;
+    margin: 0;
 }
 
 .header__identity {
@@ -325,7 +322,8 @@ button:focus-visible {
     display: flex;
     flex-direction: column;
     align-items: center;
-    background: transparent;
+    background-color: transparent;
+    background-image: none;
 }
 
 .main-info-container {
@@ -335,7 +333,11 @@ button:focus-visible {
     margin: 0.4rem auto 0;
     padding: 1.6rem 0 0.4rem;
     text-align: left;
-    background: transparent;
+    background-color: transparent;
+    background-image: none;
+    border-radius: 0;
+    box-shadow: none;
+    color: var(--text);
 }
 
 .info-avatar--img {
@@ -449,7 +451,8 @@ button:focus-visible {
     padding: 1.05rem 1.1rem;
     border: 1px solid var(--line);
     border-radius: 14px;
-    background: var(--panel);
+    background-color: var(--panel);
+    background-image: none;
     color: var(--text);
     box-shadow: none;
 }
@@ -463,11 +466,12 @@ button:focus-visible {
     transform: translateY(-2px);
 }
 
-.email,
-.leetcode,
-.github,
-.linkedin {
-    background: var(--panel);
+.social-card.email,
+.social-card.leetcode,
+.social-card.github,
+.social-card.linkedin {
+    background-color: var(--panel);
+    background-image: none;
     color: var(--text);
 }
 
@@ -894,19 +898,18 @@ button:focus-visible {
     }
 }
 
-@media (min-width: 1024px) {
+@media (min-width: 900px) {
+    .header__logo {
+        display: block;
+    }
+
     .header__container {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+        display: flex;
+        align-items: center;
         padding-right: 1.1rem;
     }
 
-    .header__identity {
-        justify-self: start;
-    }
-
     .header__actions {
-        justify-self: end;
         margin-left: 0;
     }
 
@@ -914,12 +917,16 @@ button:focus-visible {
         position: static;
         top: auto;
         left: auto;
+        display: flex;
+        flex: 1 1 auto;
+        align-items: center;
+        justify-content: center;
         width: auto;
         height: auto;
-        justify-self: center;
         padding: 0;
         overflow: visible;
-        background: transparent;
+        background-color: transparent;
+        background-image: none;
         border: 0;
         box-shadow: none;
     }
