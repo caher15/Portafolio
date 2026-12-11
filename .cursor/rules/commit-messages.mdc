@@ -1,0 +1,24 @@
+---
+description: Commit messages use feat, fix, or style with a short English summary
+alwaysApply: true
+---
+
+# Commit messages
+
+When asked to commit, use one short English subject. Pick the prefix from the change:
+
+- `feat:` new behavior or a new part of the site
+- `fix:` a bug or a broken behavior
+- `style:` visual or CSS-only changes that do not change behavior
+
+Format: `type: short description`
+
+- One line, imperative, no period
+- Say what changed, not a file list
+- Match the repo: `feat: add intro screen and light-dark theme`
+
+```
+feat: add contact form
+fix: keep menu icon in sync on close
+style: tighten project card spacing
+```
