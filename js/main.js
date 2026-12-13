@@ -38,7 +38,8 @@ const toggleBtn = document.getElementById("header-toggle");
 const navLinks = document.querySelectorAll("#navbar a[href^='#']:not([href='#'])");
 
 navLinks.forEach(link => {
-    link.addEventListener("click", () => {
+    link.addEventListener("click", (event) => {
+        if (event.target.closest(".nav__dropdown-icon")) return;
         nav.classList.remove("show-menu");
         document.querySelectorAll(".nav__dropdown.is-open").forEach((item) => {
             item.classList.remove("is-open");
@@ -52,6 +53,7 @@ navLinks.forEach(link => {
 /*==================== DROPDOWN ====================*/
 document.querySelectorAll(".nav__dropdown > .nav__link").forEach(link => {
     link.addEventListener("click", (e) => {
+        if (!e.target.closest(".nav__dropdown-icon")) return;
         e.preventDefault();
         link.parentElement.classList.toggle("is-open");
     });
@@ -81,13 +83,15 @@ document.addEventListener("DOMContentLoaded", () => {
 const btn = document.querySelector(".projects-more-btn");
 const extra = document.querySelector(".projects-extra");
 
-btn.addEventListener("click", () => {
-  extra.classList.toggle("is-open");
+if (btn && extra) {
+  btn.addEventListener("click", () => {
+    extra.classList.toggle("is-open");
 
-  btn.textContent = extra.classList.contains("is-open")
-    ? "View less projects"
-    : "View more projects";
-});
+    btn.textContent = extra.classList.contains("is-open")
+      ? "View less projects"
+      : "View more projects";
+  });
+}
 /*==================== TEXT ANIMATION ====================*/
 function toggleText() {
     let dots = document.getElementById("dots");
@@ -124,29 +128,119 @@ function toggleText2() {
 
 const carousel = document.getElementById("carrusel");
 const toast = document.getElementById("toast-hint");
-const isMobile = window.innerWidth < 768;
-toast.innerText = isMobile 
-    ? "Tap the image " 
-    : "Click or hover the image ";
 
-const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            toast.classList.add("show");
-            setTimeout(() => {
-                toast.classList.remove("show");
-            }, 4000);
-            observer.unobserve(carousel);
+if (carousel && toast) {
+    const isMobile = window.innerWidth < 768;
+    toast.innerText = isMobile
+        ? "Tap the image "
+        : "Click or hover the image ";
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                toast.classList.add("show");
+                setTimeout(() => {
+                    toast.classList.remove("show");
+                }, 4000);
+                observer.unobserve(carousel);
+            }
+        });
+    }, {
+        threshold: 0.5
+    });
+
+    observer.observe(carousel);
+
+    document.querySelectorAll("#carrusel img").forEach(img => {
+        img.addEventListener("click", () => {
+            toast.classList.remove("show");
+        });
+    });
+}
+
+/*==================== TIMELINE ====================*/
+(function () {
+    var root = document.querySelector("[data-timeline]");
+    if (!root) return;
+
+    var items = Array.prototype.slice.call(root.querySelectorAll(".timeline__item"));
+    var filters = Array.prototype.slice.call(document.querySelectorAll("[data-filter]"));
+    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    function setSides() {
+        var visible = 0;
+        items.forEach(function (item) {
+            if (item.classList.contains("is-hidden")) return;
+            item.classList.toggle("timeline__item--left", visible % 2 === 0);
+            item.classList.toggle("timeline__item--right", visible % 2 === 1);
+            visible += 1;
+        });
+    }
+
+    function updateLine() {
+        if (reduce) {
+            root.style.setProperty("--line-progress", "1");
+            return;
         }
-    });
-}, {
-    threshold: 0.5 
-});
+        var rect = root.getBoundingClientRect();
+        var view = window.innerHeight || 1;
+        var progress = (view * 0.9 - rect.top) / (rect.height + view * 0.15);
+        if (progress < 0) progress = 0;
+        if (progress > 1) progress = 1;
+        root.style.setProperty("--line-progress", String(progress));
+    }
 
-observer.observe(carousel);
+    function applyFilter(filter) {
+        filters.forEach(function (button) {
+            var on = button.getAttribute("data-filter") === filter;
+            button.classList.toggle("is-active", on);
+            button.setAttribute("aria-pressed", on ? "true" : "false");
+        });
+        items.forEach(function (item) {
+            var show = filter === "all" || item.getAttribute("data-type") === filter;
+            item.classList.toggle("is-hidden", !show);
+        });
+        setSides();
+        updateLine();
+    }
 
-document.querySelectorAll("#carrusel img").forEach(img => {
-    img.addEventListener("click", () => {
-        toast.classList.remove("show");
+    filters.forEach(function (button) {
+        button.addEventListener("click", function () {
+            applyFilter(button.getAttribute("data-filter"));
+        });
     });
-});
+
+    function revealHash() {
+        var id = (window.location.hash || "").slice(1);
+        if (!id) return;
+        var target = document.getElementById(id);
+        if (!target || !root.contains(target) || !target.classList.contains("timeline__item")) return;
+        if (target.classList.contains("is-hidden")) applyFilter("all");
+    }
+
+    window.addEventListener("hashchange", revealHash);
+    root.addEventListener("transitionend", function (event) {
+        if (event.target.classList && event.target.classList.contains("timeline__item")) updateLine();
+    });
+
+    if (reduce) {
+        items.forEach(function (item) { item.classList.add("is-in"); });
+        updateLine();
+        revealHash();
+        return;
+    }
+
+    var cardObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add("is-in");
+            cardObserver.unobserve(entry.target);
+        });
+    }, { threshold: 0.18, rootMargin: "0px 0px -8% 0px" });
+
+    items.forEach(function (item) { cardObserver.observe(item); });
+    window.addEventListener("scroll", updateLine, { passive: true });
+    window.addEventListener("resize", updateLine);
+    updateLine();
+    revealHash();
+})();

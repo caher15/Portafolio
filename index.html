@@ -14,7 +14,7 @@
             document.documentElement.setAttribute("data-theme", theme);
         })();
     </script>
-    <link rel="stylesheet" href="./css/style.css?v=7">
+    <link rel="stylesheet" href="./css/style.css?v=13">
     <link rel="stylesheet" href="./css/theme.css?v=3">
     <link rel="stylesheet" href="./css/intro.css">
     <title>Portafolio</title>
@@ -106,7 +106,7 @@
 
                                 <!-- Dropdown -->
                                 <div class="nav__dropdown">
-                                    <a href="#" class="nav__link">
+                                    <a href="#timeline" class="nav__link">
                                         <i class="bx bx-desktop nav__icon"></i>
                                         <span class="nav__name">Projects</span>
                                         <i class="bx bx-chevron-down nav__icon nav__dropdown-icon"></i>
@@ -158,16 +158,13 @@
     <main class="main-container">
         <section class="background">
             <section id="me" class="main-info-container">
-                <div class="info-img-container">
-                    <div class="info-avatar--img"></div>
-                </div>
                 <div class="main-info-content">
                         <div class="hero-kicker">
                             <p class="hero-kicker__label">For Freelance Projects: </p>
                             <div class="hero-kicker__rule" aria-hidden="true"></div>
-                            <p class="hero-kicker__meta">📍<span class="location"></span>Mex. <span class="fi fi-mx"></span></p>
+                            <p class="hero-kicker__meta"><i class="bx bxs-map-pin hero-kicker__pin" aria-hidden="true"></i><span class="location"></span>Mex. <span class="fi fi-mx"></span></p>
                         </div>
-                        <h2>Christopher Hdez.<span class="name-dot" aria-hidden="true"></span></h2>
+                        <h2>Christopher Hdez<span class="name-dot" aria-hidden="true"></span></h2>
                         <p class="hero-role">CS Engenering, Software Developer</p>
                         <span class="hero-accent" aria-hidden="true"></span>
                         <div class="info-intro--title">
@@ -186,7 +183,38 @@
                         <p>christopher.her.98@gmail.com</p>
                     </div>
 
-                    <a href="mailto:christopher.her.98@gmail.com?subject=Contacto desde portafolio&body=Hola, me interesa tu trabajo" class="card-link">
+                    <a href="mailto:christopher.her.98@gmail.com?subject=Contacto desde portafolio&body=Hola, me interesa tu trabajo" class="card-link card-link--hint">
+                        <span class="card-link__hint">Click to redirect</span>
+                        <i class="bx bx-link-external"></i>
+                    </a>
+                </div>
+
+                <div class="social-card linkedin">
+                    <div class="card-icon">
+                        <i class="bx bxl-linkedin"></i>
+                    </div>
+
+                    <div class="card-info">
+                        <h3>LinkedIn</h3>
+                        <p>Christopher Hernández</p>
+                    </div>
+
+                    <a href="https://www.linkedin.com/in/christopher-hernandez-411087386/" class="card-link" target="_blank" aria-label="Open LinkedIn">
+                        <i class="bx bx-link-external"></i>
+                    </a>
+                </div>
+
+                <div class="social-card github">
+                    <div class="card-icon">
+                        <i class="bx bxl-github"></i>
+                    </div>
+
+                    <div class="card-info">
+                        <h3>GitHub</h3>
+                        <p>caher15</p>
+                    </div>
+
+                    <a href="https://github.com/caher15" class="card-link" target="_blank" aria-label="Open GitHub">
                         <i class="bx bx-link-external"></i>
                     </a>
                 </div>
@@ -203,65 +231,157 @@
                         <p>CaherDev</p>
                     </div>
 
-                    <a href="https://leetcode.com/u/MEYCW2gnVY/" class="card-link" target="_blank">
+                    <a href="https://leetcode.com/u/MEYCW2gnVY/" class="card-link" target="_blank" aria-label="Open LeetCode">
                         <i class="bx bx-link-external"></i>
                     </a>
                 </div>
-
-                <div class="social-card github full">
-                    <div class="card-icon">
-                        <i class="bx bxl-github"></i>
-                    </div>
-
-                    <div class="card-info">
-                        <h3>GitHub</h3>
-                        <p>caher15</p>
-                    </div>
-
-
-                    <a href="https://github.com/caher15" class="card-link" target="_blank">
-                        <i class="bx bx-link-external"></i>
-                    </a>
-                </div>
-                
-                <div class="social-card linkedin">
-                    <div class="card-icon">
-                        <i class="bx bxl-linkedin"></i>
-                    </div>
-
-                    <div class="card-info">
-                        <h3>LinkedIn</h3>
-                        <p>Christopher Hernández</p>
-                    </div>
-
-                    <a href="https://www.linkedin.com/in/christopher-hernandez-411087386/" class="card-link" target="_blank">
-                        <i class="bx bx-link-external"></i>
-                    </a>
-                </div>
-
-
             </section>
         </section>
-        <section class="main-projects-container">
+        <section id="education" class="education">
+            <h2 class="projects-title reveal js-reveal">
+                <span>E</span><span>d</span><span>u</span><span>c</span><span>a</span><span>t</span><span>i</span><span>o</span><span>n</span>
+            </h2>
+            <article class="education-card">
+                <div class="education-row">
+                    <div class="education-logo">
+                        <img src="./assets/img/logo_udg.png" alt="Universidad de Guadalajara" width="56" height="56">
+                    </div>
+                    <div class="education-copy">
+                        <h3>B.S. in Computer Science Engineering</h3>
+                        <p>Universidad de Guadalajara, CUTonalá</p>
+                        <ul class="chip-list">
+                            <li>GPA 90/100</li>
+                            <li>Available for internship (2027 period)</li>
+                        </ul>
+                    </div>
+                    <p class="education-date">Expected 2027</p>
+                </div>
+                <div class="education-divider" role="separator"></div>
+                <div class="education-row">
+                    <div class="education-logo">
+                        <img src="./assets/img/logo_ceti.png" alt="Centro de Enseñanza Técnica Industrial" width="56" height="56">
+                    </div>
+                    <div class="education-copy">
+                        <h3>Software Development Specialist</h3>
+                        <p>Centro de Enseñanza Técnica Industrial (CETI)</p>
+                        <ul class="chip-list">
+                            <li>Graduated via project</li>
+                            <li>480 hours of IT service</li>
+                        </ul>
+                    </div>
+                    <p class="education-date">2019 – 2023</p>
+                </div>
+            </article>
+        </section>
+        <section id="timeline" class="main-projects-container">
             <div class="projects-vector__line1"></div>
             <div class="projects-vector__line2"></div>
             <h2 class="projects-title reveal js-reveal">
                 <span>P</span><span>r</span><span>o</span><span>j</span><span>e</span><span>c</span><span>t</span><span>s</span>
             </h2>
-            <div class="project">
-            <div id="inventory" class="projects-card vidali-web">
-                <div class="projects-card-info">
-                    <h3>Vidali Web</h3>
-                    <div>
-                        <p>
-                        Designed, developed, and currently maintain (2024–present) an inventory management system for an SMB, improving control of products and raw materials through process automation and reduced operational errors
-                        <span id="dots">...</span>
-                        </p>
-                        <span id="more" style="display: none;">
-                            <p>Built CRUD modules for suppliers, clients, and manufacturing orders (including product–ingredient relationships), enhancing traceability and production workflows. Integrated image management using Cloudinary and implemented an automatic unit conversion system (grams, kilograms, tons, milliliters, liters) to streamline daily operations.
-                            </p>
-                            <p class="projects-card__tech-tittle"><strong>Technologies:</strong></p>
-                            <ul class="tech-list">
+            <div class="timeline-filters" role="group" aria-label="Filter timeline">
+                <button type="button" class="timeline-filters__btn is-active" data-filter="all" aria-pressed="true">All</button>
+                <button type="button" class="timeline-filters__btn" data-filter="leadership" aria-pressed="false">Leadership</button>
+                <button type="button" class="timeline-filters__btn" data-filter="competition" aria-pressed="false">Competitions</button>
+                <button type="button" class="timeline-filters__btn" data-filter="project" aria-pressed="false">Projects</button>
+            </div>
+            <div class="timeline" data-timeline>
+                <div class="timeline__line" aria-hidden="true"><span class="timeline__line-fill"></span></div>
+
+                <article class="timeline__item timeline__item--left" data-type="leadership">
+                    <div class="timeline__item-inner">
+                        <div class="timeline__card">
+                            <p class="timeline__date">Nov 2026 – Present<span class="timeline__pulse" aria-hidden="true"></span></p>
+                            <span class="timeline__badge timeline__badge--leadership">Leadership</span>
+                            <h3>Lead – Algorithms Club, UdeG CUTonalá</h3>
+                            <p>Founded and lead a student club focused on algorithms and competitive programming, preparing members for ICPC-style contests.</p>
+                        </div>
+                        <div class="timeline__node">
+                            <img src="./assets/img/logo_udg.png" alt="" width="40" height="40">
+                        </div>
+                    </div>
+                </article>
+
+                <article class="timeline__item timeline__item--right" data-type="leadership">
+                    <div class="timeline__item-inner">
+                        <div class="timeline__card">
+                            <p class="timeline__date">Jun 2026 – Present<span class="timeline__pulse" aria-hidden="true"></span></p>
+                            <span class="timeline__badge timeline__badge--leadership">Leadership</span>
+                            <h3>Instructor &amp; Lead – C++ Workshop, UdeG CUTonalá</h3>
+                            <p>Design and teach a C++ workshop for 14 students, covering fundamentals, data structures and algorithms. Guide students step by step through LeetCode and Codeforces problems, from understanding to an optimized solution.</p>
+                        </div>
+                        <div class="timeline__node">
+                            <img src="./assets/img/logo_udg.png" alt="" width="40" height="40">
+                        </div>
+                    </div>
+                </article>
+
+                <article class="timeline__item timeline__item--left" data-type="competition">
+                    <div class="timeline__item-inner">
+                        <div class="timeline__card">
+                            <p class="timeline__date">Oct 29–30, 2026</p>
+                            <span class="timeline__badge timeline__badge--competition">Competition</span>
+                            <h3>ANIEI 2026 – CUCosta, Puerto Vallarta</h3>
+                            <ul class="timeline__rows">
+                                <li>
+                                    <p>ICPC · XXI National Programming Contest ANIEI 2026</p>
+                                    <p class="timeline__row-date">Oct 29</p>
+                                </li>
+                                <li>
+                                    <p>Capture The Flag ANIEI 2026 by Cisco Networking Academy</p>
+                                    <p class="timeline__row-date">Oct 30</p>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="timeline__node">
+                            <img src="./assets/img/logo_udg.png" alt="" width="40" height="40">
+                        </div>
+                    </div>
+                </article>
+
+                <article class="timeline__item timeline__item--right" data-type="competition">
+                    <div class="timeline__item-inner">
+                        <div class="timeline__card">
+                            <p class="timeline__date">Oct 16, 2026</p>
+                            <span class="timeline__badge timeline__badge--competition">Competition</span>
+                            <h3>INNOVA TECH 2026 – CUTonalá</h3>
+                            <ul class="timeline__rows">
+                                <li>
+                                    <p>Coding Challenge 2026 by HackerRank</p>
+                                    <p class="timeline__row-date">Oct 16</p>
+                                </li>
+                                <li>
+                                    <p>Capture The Flag by Cisco Networking Academy</p>
+                                    <p class="timeline__row-date">Oct 16</p>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="timeline__node">
+                            <img src="./assets/img/logo_udg.png" alt="" width="40" height="40">
+                        </div>
+                    </div>
+                </article>
+
+                <article class="timeline__item timeline__item--left" data-type="project">
+                    <div class="timeline__item-inner">
+                        <div class="timeline__card">
+                            <p class="timeline__date">Sep 2026 – Dec 2026</p>
+                            <span class="timeline__badge timeline__badge--project">Project</span>
+                            <h3>Sellers System: Route Sales PWA</h3>
+                        </div>
+                        <div class="timeline__node timeline__node--project"></div>
+                    </div>
+                </article>
+
+                <article id="inventory" class="timeline__item timeline__item--right" data-type="project">
+                    <div class="timeline__item-inner">
+                        <div class="timeline__card">
+                            <p class="timeline__date">Aug 2024 – Sep 2026</p>
+                            <span class="timeline__badge timeline__badge--project">Project</span>
+                            <h3>Vidali Web</h3>
+                            <p>Designed, developed, and currently maintain (2024–present) an inventory management system for an SMB, improving control of products and raw materials through process automation and reduced operational errors</p>
+                            <p>Built CRUD modules for suppliers, clients, and manufacturing orders (including product–ingredient relationships), enhancing traceability and production workflows. Integrated image management using Cloudinary and implemented an automatic unit conversion system (grams, kilograms, tons, milliliters, liters) to streamline daily operations.</p>
+                            <ul class="chip-list">
                                 <li>HTML</li>
                                 <li>CSS</li>
                                 <li>JavaScript</li>
@@ -272,135 +392,115 @@
                                 <li>MVC pattern</li>
                                 <li>Insomnia for REST testing</li>
                             </ul>
-                        </span>
+                            <div id="carrusel" class="timeline__gallery">
+                                <img src="./assets/img/vidali/1.png" alt="">
+                                <img src="./assets/img/vidali/2.png" alt="">
+                                <img src="./assets/img/vidali/3.png" alt="">
+                                <img src="./assets/img/vidali/5.png" alt="">
+                            </div>
+                        </div>
+                        <div class="timeline__node timeline__node--project"></div>
                     </div>
+                </article>
 
-                    <button onclick="toggleText()" id="btnMore" class="btn-more">more...</button>
-                </div>
-            </div> 
-            <div id="carrusel" class="projects-card-carrusel">
-                <img src="./assets/img/vidali/1.png" alt="">
-                <img src="./assets/img/vidali/2.png" alt="">
-                <img src="./assets/img/vidali/3.png" alt="">
-                <img src="./assets/img/vidali/5.png" alt="">
-                
-            </div>
-            </div>
-            <div class="project project--flip">
-            <div class="projects-card doctor-app">
-                <div id="desk" class="projects-card-info">
-                    <h3>Podiastric Desk App</h3>
-                    <div>
-                        <p>
-                        Developed a Windows desktop application for a podiatry clinic, integrating specialized scanning hardware for real-time foot image capture and processing.
-                        <span id="dots2">...</span>
-                        </p>
-                        <span id="more2" style="display: none;">
-                            <p>The system includes custom-built measurement tools tailored to the client’s clinical requirements, along with image filtering to enhance diagnostic analysis.
-                            Implemented a secure authentication system with two-factor verification, as well as patient management features to streamline clinical workflows. Integrated Cloudinary API for efficient image storage and management, and established connectivity with a custom-built web platform to synchronize and access data remotely and more.
-                            </p>
-                            <p class="projects-card__tech-tittle"><strong>Technologies:</strong></p>
-                            <ul class="tech-list">
+                <article id="desk" class="timeline__item timeline__item--left" data-type="project">
+                    <div class="timeline__item-inner">
+                        <div class="timeline__card">
+                            <p class="timeline__date">Dec 2024 – Nov 2025</p>
+                            <span class="timeline__badge timeline__badge--project">Project</span>
+                            <h3>Podiastric Desk App</h3>
+                            <p>Developed a Windows desktop application for a podiatry clinic, integrating specialized scanning hardware for real-time foot image capture and processing.</p>
+                            <p>The system includes custom-built measurement tools tailored to the client’s clinical requirements, along with image filtering to enhance diagnostic analysis. Implemented a secure authentication system with two-factor verification, as well as patient management features to streamline clinical workflows. Integrated Cloudinary API for efficient image storage and management, and established connectivity with a custom-built web platform to synchronize and access data remotely and more.</p>
+                            <ul class="chip-list">
                                 <li>Python (PyQt5, OpenCV, NumPy)</li>
                                 <li>SQLite</li>
                                 <li>Cloudinary API Integration</li>
                                 <li>2FA Authentication</li>
                                 <li>MVC pattern</li>
                             </ul>
-                        </span>
+                            <div class="timeline__gallery">
+                                <img src="./assets/img/podo/5.png" alt="">
+                                <img src="./assets/img/podo/3.png" alt="">
+                                <img src="./assets/img/podo/4.png" alt="">
+                                <img src="./assets/img/podo/1.png" alt="">
+                            </div>
+                        </div>
+                        <div class="timeline__node timeline__node--project"></div>
                     </div>
+                </article>
 
-                    <button onclick="toggleText2()" id="btnMore2" class="btn-more">more...</button>
-                </div>
-            </div> 
+                <article id="landing" class="timeline__item timeline__item--right" data-type="project">
+                    <div class="timeline__item-inner">
+                        <div class="timeline__card">
+                            <p class="timeline__date">Oct 2025</p>
+                            <span class="timeline__badge timeline__badge--project">Project</span>
+                            <h3>Wedding Landing</h3>
+                            <p>Designed and delivered a custom wedding invitation landing page as a freelance project, ensuring all client requirements were fully met, including an interactive countdown timer, venue and ceremony location details, and an enhanced gift registry presentation. The solution improved clarity and accessibility of key event information, resulting in a smoother experience for guests and increased client satisfaction.</p>
+                            <ul class="chip-list">
+                                <li>HTML</li>
+                                <li>CSS</li>
+                                <li>JavaScript</li>
+                                <li>Responsive Design</li>
+                            </ul>
+                            <div class="timeline__gallery">
+                                <img src="./assets/img/boda/1.png" alt="">
+                                <img src="./assets/img/boda/2.png" alt="">
+                                <img src="./assets/img/boda/3.png" alt="">
+                                <img src="./assets/img/boda/4.png" alt="">
+                            </div>
+                        </div>
+                        <div class="timeline__node timeline__node--project"></div>
+                    </div>
+                </article>
 
-            <div class="projects-card-carrusel">
-                <img src="./assets/img/podo/5.png" alt="">
-                <img src="./assets/img/podo/3.png" alt="">
-                <img src="./assets/img/podo/4.png" alt="">
-                <img src="./assets/img/podo/1.png" alt="">
-                
-            </div>
-            </div>
-            
-            <div class="projects-more-wrapper">
-                <button class="projects-more-btn">
-                    View more projects
-                </button>
-            </div>
+                <article id="mobile" class="timeline__item timeline__item--left" data-type="project">
+                    <div class="timeline__item-inner">
+                        <div class="timeline__card">
+                            <p class="timeline__date">Jun 2024 – Jul 2024</p>
+                            <span class="timeline__badge timeline__badge--project">Project</span>
+                            <h3>Residential Mobile App</h3>
+                            <p>Developed a mobile application prototype for a residential community, addressing client requirements such as payment management and amenities access. Delivered a functional beta version with user authentication and Firebase integration, enabling real-time data handling and validating the technical feasibility of the solution.</p>
+                            <ul class="chip-list">
+                                <li>Flutter</li>
+                                <li>Firebase</li>
+                                <li>MVC patter</li>
+                            </ul>
+                            <div class="timeline__gallery">
+                                <img src="./assets/img/colinas/1.JPG" alt="">
+                                <img src="./assets/img/colinas/2.jpeg" alt="">
+                                <img src="./assets/img/colinas/3.jpeg" alt="">
+                                <img src="./assets/img/colinas/4.jpeg" alt="">
+                            </div>
+                        </div>
+                        <div class="timeline__node timeline__node--project"></div>
+                    </div>
+                </article>
 
-            <div class="projects-extra">
-                <div class="project">
-                <div class="projects-card doctor-app">
-                <div class="projects-card-info">
-                    <h3>Educa</h3>
-                    <p>Developed a prototype of a Progressive Web App (PWA) to enhance the teaching–learning process at CETI for Digital Systems courses, centralizing course materials into a single accessible platform. Designed to improve student engagement and usability, the platform received positive feedback from users and was presented at the CETI graduation exhibition. </p>
-                    <a href="https://youtu.be/RZgr_lQQ5iI?si=W-ByYwc3l776fKOl" target="_blank" class="btn-link">▶ Watch Demo</a>
-                    <p class="projects-card__tech-tittle"><strong>Technologies:</strong></p>
-                    <ul class="tech-list">
-                        <li>HTML</li>
-                        <li>CSS</li>
-                        <li>JavaScript</li>
-                        <li>NodeJS</li>
-                        <li>Hostinger</li>
-                    </ul>
-                </div>
-            </div> 
-
-            <div class="projects-card-carrusel">
-                <img src="./assets/img/educa/1.png" alt="">
-                <img src="./assets/img/educa/2.png" alt="">
-                <img src="./assets/img/educa/3.png" alt="">
-                <img src="./assets/img/educa/4.png" alt="">
-                
-            </div>
-                </div>
-
-            <div class="project project--flip">
-            <div id="mobile" class="projects-card doctor-app">
-                <div class="projects-card-info">
-                    <h3>Residential Mobile App</h3>
-                    <p>Developed a mobile application prototype for a residential community, addressing client requirements such as payment management and amenities access. Delivered a functional beta version with user authentication and Firebase integration, enabling real-time data handling and validating the technical feasibility of the solution.</p>
-                    <p class="projects-card__tech-tittle"><strong>Technologies:</strong></p>
-                    <ul class="tech-list">
-                        <li>Flutter</li>
-                        <li>Firebase</li>
-                        <li>MVC patter</li>
-                    </ul>
-                </div>
-            </div> 
-
-            <div class="projects-card-carrusel">
-                <img src="./assets/img/colinas/1.JPG" alt="">
-                <img src="./assets/img/colinas/2.jpeg" alt="">
-                <img src="./assets/img/colinas/3.jpeg" alt="">
-                <img src="./assets/img/colinas/4.jpeg" alt="">
-                
-            </div>
-            </div>
-
-            <div class="project">
-            <div id="landing" class="projects-card doctor-app">
-                <div class="projects-card-info">
-                    <h3>Wedding Landing</h3>
-                    <p>Designed and delivered a custom wedding invitation landing page as a freelance project, ensuring all client requirements were fully met, including an interactive countdown timer, venue and ceremony location details, and an enhanced gift registry presentation. The solution improved clarity and accessibility of key event information, resulting in a smoother experience for guests and increased client satisfaction.</p>
-                    <p class="projects-card__tech-tittle"><strong>Technologies:</strong></p>
-                    <ul class="tech-list">
-                        <li>HTML</li>
-                        <li>CSS</li>
-                        <li>JavaScript</li>
-                        <li>Responsive Design</li>
-                    </ul>
-                </div>
-            </div> 
-            <div class="projects-card-carrusel">
-                <img src="./assets/img/boda/1.png" alt="">
-                <img src="./assets/img/boda/2.png" alt="">
-                <img src="./assets/img/boda/3.png" alt="">
-                <img src="./assets/img/boda/4.png" alt="">
-                
-            </div>
-            </div>
+                <article class="timeline__item timeline__item--right" data-type="project">
+                    <div class="timeline__item-inner">
+                        <div class="timeline__card">
+                            <p class="timeline__date">Jun 2023 – Mar 2024</p>
+                            <span class="timeline__badge timeline__badge--project">Project</span>
+                            <h3>Educa</h3>
+                            <p>Developed a prototype of a Progressive Web App (PWA) to enhance the teaching–learning process at CETI for Digital Systems courses, centralizing course materials into a single accessible platform. Designed to improve student engagement and usability, the platform received positive feedback from users and was presented at the CETI graduation exhibition.</p>
+                            <a href="https://youtu.be/RZgr_lQQ5iI?si=W-ByYwc3l776fKOl" target="_blank" class="btn-link">▶ Watch Demo</a>
+                            <ul class="chip-list">
+                                <li>HTML</li>
+                                <li>CSS</li>
+                                <li>JavaScript</li>
+                                <li>NodeJS</li>
+                                <li>Hostinger</li>
+                            </ul>
+                            <div class="timeline__gallery">
+                                <img src="./assets/img/educa/1.png" alt="">
+                                <img src="./assets/img/educa/2.png" alt="">
+                                <img src="./assets/img/educa/3.png" alt="">
+                                <img src="./assets/img/educa/4.png" alt="">
+                            </div>
+                        </div>
+                        <div class="timeline__node timeline__node--project"></div>
+                    </div>
+                </article>
             </div>
         </section>
     </main>
@@ -424,7 +524,7 @@
         <i class="bx bx-hand"></i>
         <span>Click the image</span>
     </div>
-    <script src="./js/main.js?v=2"></script>
+    <script src="./js/main.js?v=3"></script>
     <script src="./js/theme-toggle.js" defer></script>
     <script src="./js/bg-tokens.js" defer></script>
     <script src="./js/intro.js" defer></script>
