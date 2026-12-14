@@ -92,7 +92,7 @@
         document.documentElement.classList.add("intro-is-open");
         root.hidden = false;
         root.setAttribute("role", "dialog");
-        root.setAttribute("aria-label", "Presentación Christopher Hdez.");
+        root.setAttribute("aria-label", "Introduction Christopher Hdez.");
         root.setAttribute("aria-hidden", "false");
         root.tabIndex = -1;
         root.classList.add("is-playing");
