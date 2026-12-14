@@ -17,6 +17,7 @@
     <link rel="stylesheet" href="./css/style.css?v=13">
     <link rel="stylesheet" href="./css/theme.css?v=3">
     <link rel="stylesheet" href="./css/intro.css">
+    <link rel="stylesheet" href="./css/featured.css">
     <title>Portafolio</title>
     <!--========== FONT ==========-->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -238,7 +239,110 @@
                 </div>
             </section>
         </section>
+        <section id="featured" class="featured" aria-labelledby="featured-heading">
+            <h2 id="featured-heading" class="projects-title reveal js-reveal">
+                <span class="featured__word"><span style="animation-delay:0.1s">F</span><span style="animation-delay:0.2s">e</span><span style="animation-delay:0.3s">a</span><span style="animation-delay:0.4s">t</span><span style="animation-delay:0.5s">u</span><span style="animation-delay:0.6s">r</span><span style="animation-delay:0.7s">e</span><span style="animation-delay:0.8s">d</span></span>
+                <span class="featured__word"><span style="animation-delay:0.9s">P</span><span style="animation-delay:1s">r</span><span style="animation-delay:1.1s">o</span><span style="animation-delay:1.2s">j</span><span style="animation-delay:1.3s">e</span><span style="animation-delay:1.4s">c</span><span style="animation-delay:1.5s">t</span><span style="animation-delay:1.6s">s</span></span>
+            </h2>
+            <div id="featured-grid" class="featured__grid"></div>
+            <noscript>
+                <div class="featured__fallback">
+                    <article>
+                        <h3>Sellers System: Route Sales PWA</h3>
+                        <p>Lead Full Stack Developer</p>
+                        <p>Sep 2026 – Dec 2026</p>
+                        <p>In production</p>
+                        <p>sellers-system.pwa</p>
+                        <p>I designed and developed, end to end, a route-sales and distributed-inventory system for Vidali, a food-products SMB whose sellers sell directly to stores from delivery vans. The system covers the whole daily cycle: stock assignment, dispatch authorization, sales on the route, customer registration, offline synchronization, and the end-of-day reconciliation of cash and inventory.</p>
+                        <ul class="chip-list featured__highlights">
+                            <li>8 bounded contexts (DDD)</li>
+                            <li>Offline-first PWA</li>
+                            <li>Bluetooth thermal printing</li>
+                        </ul>
+                        <ul class="chip-list">
+                            <li>Python</li>
+                            <li>Django</li>
+                            <li>Django REST Framework</li>
+                            <li>PostgreSQL</li>
+                            <li>HTML</li>
+                            <li>CSS</li>
+                            <li>JavaScript</li>
+                            <li>Django Templates</li>
+                            <li>PWA</li>
+                            <li>Service Workers</li>
+                            <li>IndexedDB</li>
+                            <li>Web Bluetooth API</li>
+                            <li>ESC/POS</li>
+                            <li>Cloudinary</li>
+                            <li>Domain-Driven Design</li>
+                            <li>REST APIs</li>
+                            <li>Docker</li>
+                            <li>Git</li>
+                            <li>GitHub</li>
+                            <li>Insomnia</li>
+                        </ul>
+                    </article>
+                    <article>
+                        <h3>Medical Podiatry System</h3>
+                        <p>Lead Full Stack Developer &amp; Scrum Master</p>
+                        <p>Dec 2024 – Nov 2025</p>
+                        <p>In production</p>
+                        <p>podiatry-system.exe</p>
+                        <p>Led the development of a medical podiatry system consisting of a production-level Windows desktop application and an integrated web platform.</p>
+                        <ul class="chip-list featured__highlights">
+                            <li>Scanner hardware integration</li>
+                            <li>5-person Scrum team</li>
+                            <li>2FA + cloud sync</li>
+                        </ul>
+                        <ul class="chip-list">
+                            <li>Python</li>
+                            <li>PyQt5</li>
+                            <li>Node.js</li>
+                            <li>MVC</li>
+                            <li>Clean Architecture</li>
+                            <li>OpenCV</li>
+                            <li>NumPy</li>
+                            <li>MySQL</li>
+                            <li>REST APIs</li>
+                            <li>Cloudinary</li>
+                            <li>Linux</li>
+                            <li>VPS</li>
+                            <li>Git</li>
+                            <li>GitHub</li>
+                            <li>Insomnia</li>
+                        </ul>
+                    </article>
+                    <article>
+                        <h3>Vidali – Inventory &amp; Production Management System</h3>
+                        <p>Full Stack Developer</p>
+                        <p>Aug 2024 – Sep 2026</p>
+                        <p>In production</p>
+                        <p>vidali-inventory.php</p>
+                        <p>Designed and developed a web-based business management system to digitize and streamline inventory, raw material management, and production workflows for a gelatin manufacturing company.</p>
+                        <ul class="chip-list featured__highlights">
+                            <li>Production order workflow</li>
+                            <li>Unit conversion engine</li>
+                            <li>Deployed on Hostinger</li>
+                        </ul>
+                        <ul class="chip-list">
+                            <li>PHP</li>
+                            <li>MySQL</li>
+                            <li>JavaScript</li>
+                            <li>HTML5</li>
+                            <li>CSS3</li>
+                            <li>Mustache</li>
+                            <li>REST APIs</li>
+                            <li>Hostinger</li>
+                            <li>Git</li>
+                            <li>SFTP</li>
+                        </ul>
+                    </article>
+                </div>
+            </noscript>
+        </section>
         <section id="education" class="education">
+            <div class="projects-vector__line1"></div>
+            <div class="projects-vector__line2"></div>
             <h2 class="projects-title reveal js-reveal">
                 <span>E</span><span>d</span><span>u</span><span>c</span><span>a</span><span>t</span><span>i</span><span>o</span><span>n</span>
             </h2>
@@ -368,6 +472,7 @@
                         <div class="timeline__card">
                             <p class="timeline__date">Sep 2026 – Dec 2026</p>
                             <span class="timeline__badge timeline__badge--project">Project</span>
+                            <button type="button" class="timeline__badge featured-badge" data-featured-open="sellers" aria-haspopup="dialog">Featured</button>
                             <h3>Sellers System: Route Sales PWA</h3>
                             <p>Designed and developed a route sales and inventory system for Vidali. Sellers sell from delivery vans, and the app tracks merchandise and cash from dispatch through the end of the day.</p>
                             <p>Built with Domain Driven Design and an offline first PWA. Sellers request stock, sell on the route, and reconcile inventory and cash at closing. New customers include GPS and photos in Cloudinary, and tickets print from Chrome on a Bluetooth thermal printer.</p>
@@ -397,6 +502,7 @@
                         <div class="timeline__card">
                             <p class="timeline__date">Aug 2024 – Sep 2026</p>
                             <span class="timeline__badge timeline__badge--project">Project</span>
+                            <button type="button" class="timeline__badge featured-badge" data-featured-open="vidali" aria-haspopup="dialog">Featured</button>
                             <h3>Vidali Web</h3>
                             <p>Designed, developed, and currently maintain (2024–present) an inventory management system for an SMB, improving control of products and raw materials through process automation and reduced operational errors</p>
                             <p>Built CRUD modules for suppliers, clients, and manufacturing orders (including product–ingredient relationships), enhancing traceability and production workflows. Integrated image management using Cloudinary and implemented an automatic unit conversion system (grams, kilograms, tons, milliliters, liters) to streamline daily operations.</p>
@@ -427,6 +533,7 @@
                         <div class="timeline__card">
                             <p class="timeline__date">Dec 2024 – Nov 2025</p>
                             <span class="timeline__badge timeline__badge--project">Project</span>
+                            <button type="button" class="timeline__badge featured-badge" data-featured-open="podiatry" aria-haspopup="dialog">Featured</button>
                             <h3>Podiastric Desk App</h3>
                             <p>Developed a Windows desktop application for a podiatry clinic, integrating specialized scanning hardware for real-time foot image capture and processing.</p>
                             <p>The system includes custom-built measurement tools tailored to the client’s clinical requirements, along with image filtering to enhance diagnostic analysis. Implemented a secure authentication system with two-factor verification, as well as patient management features to streamline clinical workflows. Integrated Cloudinary API for efficient image storage and management, and established connectivity with a custom-built web platform to synchronize and access data remotely and more.</p>
@@ -543,7 +650,19 @@
         <i class="bx bx-hand"></i>
         <span>Click the image</span>
     </div>
+    <dialog id="featured-dialog" class="featured-dialog" aria-modal="true" aria-labelledby="featured-dialog-title">
+        <div class="featured-dialog__sheet">
+            <div class="featured-dialog__bar">
+                <button type="button" class="featured-dialog__close" aria-label="Close">
+                    <i class="bx bx-x" aria-hidden="true"></i>
+                </button>
+            </div>
+            <div id="featured-dialog-content"></div>
+        </div>
+    </dialog>
     <script src="./js/main.js?v=3"></script>
+    <script src="./js/featured-data.js" defer></script>
+    <script src="./js/featured.js" defer></script>
     <script src="./js/theme-toggle.js" defer></script>
     <script src="./js/bg-tokens.js" defer></script>
     <script src="./js/intro.js" defer></script>
