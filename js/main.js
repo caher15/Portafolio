@@ -210,6 +210,13 @@ if (carousel && toast) {
         });
     });
 
+    document.querySelectorAll("[data-nav-filter]").forEach(function (link) {
+        link.addEventListener("click", function (event) {
+            if (event.target.closest(".nav__dropdown-icon")) return;
+            applyFilter(link.getAttribute("data-nav-filter"));
+        });
+    });
+
     function revealHash() {
         var id = (window.location.hash || "").slice(1);
         if (!id) return;
