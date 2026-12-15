@@ -11,6 +11,7 @@
             "nav.menu": "Menu",
             "nav.me": "Me",
             "nav.featured": "Featured",
+            "nav.oracle": "Oracle",
             "nav.education": "Education",
             "nav.competitions": "Competitions",
             "nav.projects": "Projects",
@@ -39,6 +40,8 @@
             "edu.graduated": "Graduated via project",
             "edu.hours": "480 hours of IT service",
             "edu.award": "2nd place, Computing and IT, Expo INGE-TEC 2023",
+            "edu.awardMore": "See more",
+            "edu.awardLess": "See less",
             "filter.all": "All",
             "filter.leadership": "Leadership",
             "filter.competitions": "Competitions",
@@ -116,6 +119,7 @@
             "nav.menu": "Menú",
             "nav.me": "Yo",
             "nav.featured": "Destacados",
+            "nav.oracle": "Oracle",
             "nav.education": "Educación",
             "nav.competitions": "Competencias",
             "nav.projects": "Proyectos",
@@ -144,6 +148,8 @@
             "edu.graduated": "Titulado por proyecto",
             "edu.hours": "480 horas de servicio de TI",
             "edu.award": "2.º lugar, Computación e Informática, Expo INGE-TEC 2023",
+            "edu.awardMore": "Ver más",
+            "edu.awardLess": "Ver menos",
             "filter.all": "Todo",
             "filter.leadership": "Liderazgo",
             "filter.competitions": "Competencias",
@@ -218,11 +224,13 @@
     var titles = {
         en: {
             featured: ["Featured", "Projects"],
+            oracle: ["Oracle"],
             education: ["Education"],
             projects: ["Projects"]
         },
         es: {
             featured: ["Proyectos", "Destacados"],
+            oracle: ["Oracle"],
             education: ["Educación"],
             projects: ["Proyectos"]
         }

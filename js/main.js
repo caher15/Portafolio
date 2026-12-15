@@ -260,3 +260,25 @@ if (carousel && toast) {
     updateLine();
     revealHash();
 })();
+
+/*==================== CETI AWARD ====================*/
+(function () {
+    var toggle = document.querySelector(".education-award__toggle");
+    var award = document.getElementById("ceti-award");
+    if (!toggle || !award) return;
+
+    var label = toggle.querySelector("[data-i18n]");
+
+    function setOpen(open) {
+        award.classList.toggle("is-open", open);
+        toggle.classList.toggle("is-open", open);
+        toggle.setAttribute("aria-expanded", open ? "true" : "false");
+        if (!label) return;
+        label.setAttribute("data-i18n", open ? "edu.awardLess" : "edu.awardMore");
+        if (window.I18N) label.textContent = window.I18N.t(label.getAttribute("data-i18n"));
+    }
+
+    toggle.addEventListener("click", function () {
+        setOpen(toggle.getAttribute("aria-expanded") !== "true");
+    });
+})();
