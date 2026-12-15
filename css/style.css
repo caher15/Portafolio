@@ -152,6 +152,7 @@ button:focus-visible {
     margin-left: auto;
 }
 
+.lang-toggle,
 .header__connect,
 .header__menu-btn {
     display: inline-flex;
@@ -163,6 +164,7 @@ button:focus-visible {
     text-decoration: none;
 }
 
+.lang-toggle,
 .header__connect {
     min-width: 42px;
     padding: 0 0.7rem;
@@ -172,6 +174,15 @@ button:focus-visible {
     font-size: 1.05rem;
 }
 
+.lang-toggle {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+}
+
+.lang-toggle:hover,
+.lang-toggle:focus-visible,
 .header__connect:hover,
 .header__menu-btn:hover {
     background: var(--blue-soft);

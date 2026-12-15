@@ -92,7 +92,11 @@
         document.documentElement.classList.add("intro-is-open");
         root.hidden = false;
         root.setAttribute("role", "dialog");
-        root.setAttribute("aria-label", "Introduction Christopher Hdez.");
+        root.setAttribute("aria-label", window.I18N ? window.I18N.t("intro.label") : "Introduction Christopher Hdez.");
+        document.addEventListener("langchange", function () {
+            if (closed || root.hidden) return;
+            root.setAttribute("aria-label", window.I18N.t("intro.label"));
+        });
         root.setAttribute("aria-hidden", "false");
         root.tabIndex = -1;
         root.classList.add("is-playing");

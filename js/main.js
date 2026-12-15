@@ -129,11 +129,20 @@ function toggleText2() {
 const carousel = document.getElementById("carrusel");
 const toast = document.getElementById("toast-hint");
 
+function toastLabel() {
+    const mobile = window.innerWidth < 768;
+    if (window.I18N) return window.I18N.t(mobile ? "toast.tap" : "toast.hover");
+    return mobile ? "Tap the image " : "Click or hover the image ";
+}
+
 if (carousel && toast) {
-    const isMobile = window.innerWidth < 768;
-    toast.innerText = isMobile
-        ? "Tap the image "
-        : "Click or hover the image ";
+    const toastText = toast.querySelector("span");
+    const writeToast = () => {
+        if (toastText) toastText.textContent = toastLabel();
+        else toast.innerText = toastLabel();
+    };
+    writeToast();
+    document.addEventListener("langchange", writeToast);
 
     const observer = new IntersectionObserver((entries) => {
         entries.forEach(entry => {

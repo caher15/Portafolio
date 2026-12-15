@@ -4,7 +4,31 @@
     var dialog = document.getElementById("featured-dialog");
     var content = document.getElementById("featured-dialog-content");
     var lastFocus = null;
+    var openId = null;
+    var cardObserver = null;
     var reduceQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+    function text(key, fallback) {
+        if (window.I18N) return window.I18N.t(key);
+        return fallback;
+    }
+
+    function localized(project) {
+        var pack;
+        var copy;
+        var key;
+        if (!window.I18N || window.I18N.lang() !== "es" || !window.FEATURED_ES) return project;
+        pack = window.FEATURED_ES[project.id];
+        if (!pack) return project;
+        copy = {};
+        for (key in project) {
+            if (Object.prototype.hasOwnProperty.call(project, key)) copy[key] = project[key];
+        }
+        for (key in pack) {
+            if (Object.prototype.hasOwnProperty.call(pack, key)) copy[key] = pack[key];
+        }
+        return copy;
+    }
 
     if (!grid || !dialog || !content || !projects.length) return;
 
@@ -99,7 +123,7 @@
         meta.appendChild(el("span", "featured__dates", project.dates));
         meta.appendChild(statusBadge(project.status));
 
-        var open = el("button", "btn-link", "View case study");
+        var open = el("button", "btn-link", text("featured.case", "View case study"));
         open.type = "button";
         open.setAttribute("data-featured-open", project.id);
         open.setAttribute("aria-haspopup", "dialog");
@@ -157,11 +181,11 @@
         summary = el("p", "featured-dialog__summary", project.summary);
         content.appendChild(summary);
 
-        block = detailBlock("Project Impact", project.impact);
+        block = detailBlock(text("featured.impact", "Project Impact"), project.impact);
         if (block) content.appendChild(block);
-        block = detailBlock("Technical Contributions", project.technical);
+        block = detailBlock(text("featured.technical", "Technical Contributions"), project.technical);
         if (block) content.appendChild(block);
-        block = detailBlock("Leadership & Project Management", project.leadership);
+        block = detailBlock(text("featured.leadership", "Leadership & Project Management"), project.leadership);
         if (block) content.appendChild(block);
 
         content.appendChild(chipList(project.technologies, "chip-list"));
@@ -171,6 +195,7 @@
         document.documentElement.classList.remove("featured-lock");
         if (lastFocus && typeof lastFocus.focus === "function") lastFocus.focus();
         lastFocus = null;
+        openId = null;
     }
 
     function openCase(id, opener) {
@@ -178,8 +203,9 @@
         var sheet;
         var closeBtn;
         if (!project) return;
+        openId = id;
         lastFocus = opener || document.activeElement;
-        renderDialog(project);
+        renderDialog(localized(project));
         sheet = dialog.querySelector(".featured-dialog__sheet");
         if (sheet) sheet.scrollTop = 0;
         if (!dialog.open && typeof dialog.showModal === "function") dialog.showModal();
@@ -190,6 +216,10 @@
 
     function watchCards() {
         var cards = grid.querySelectorAll(".featured__card");
+        if (cardObserver) {
+            cardObserver.disconnect();
+            cardObserver = null;
+        }
         if (reduceQuery.matches || !("IntersectionObserver" in window)) {
             Array.prototype.forEach.call(cards, function (card) {
                 card.classList.add("is-in");
@@ -198,13 +228,13 @@
             return;
         }
 
-        var observer = new IntersectionObserver(function (entries) {
+        cardObserver = new IntersectionObserver(function (entries) {
             entries.forEach(function (entry) {
                 var card;
                 if (!entry.isIntersecting) return;
                 card = entry.target;
                 card.classList.add("is-in");
-                observer.unobserve(card);
+                cardObserver.unobserve(card);
                 card.addEventListener("transitionend", function onEnd(event) {
                     if (event.propertyName !== "opacity" && event.propertyName !== "transform") return;
                     card.style.transitionDelay = "0s";
@@ -214,14 +244,22 @@
         }, { threshold: 0.18, rootMargin: "0px 0px -8% 0px" });
 
         Array.prototype.forEach.call(cards, function (card) {
-            observer.observe(card);
+            cardObserver.observe(card);
         });
     }
 
-    projects.forEach(function (project, index) {
-        grid.appendChild(renderCard(project, index));
-    });
-    watchCards();
+    function renderAll() {
+        var current = openId ? findProject(openId) : null;
+        grid.textContent = "";
+        projects.forEach(function (project, index) {
+            grid.appendChild(renderCard(localized(project), index));
+        });
+        watchCards();
+        if (dialog.open && current) renderDialog(localized(current));
+    }
+
+    renderAll();
+    document.addEventListener("langchange", renderAll);
 
     document.addEventListener("click", function (event) {
         var opener = event.target.closest("[data-featured-open]");

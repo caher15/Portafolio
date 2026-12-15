@@ -15,7 +15,9 @@
     function sync() {
         var dark = current() === "dark";
         btn.setAttribute("aria-pressed", dark ? "true" : "false");
-        btn.setAttribute("aria-label", dark ? "Cambiar a modo claro" : "Cambiar a modo oscuro");
+        var lightLabel = window.I18N ? window.I18N.t("theme.light") : "Cambiar a modo claro";
+        var darkLabel = window.I18N ? window.I18N.t("theme.dark") : "Cambiar a modo oscuro";
+        btn.setAttribute("aria-label", dark ? lightLabel : darkLabel);
     }
 
     function apply(next) {
@@ -44,6 +46,7 @@
     }
 
     sync();
+    document.addEventListener("langchange", sync);
 
     btn.addEventListener("click", function () {
         if (ignoreClick) {
