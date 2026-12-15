@@ -87,6 +87,83 @@
     height: 250px;
 }
 
+.featured__visual--contain,
+.featured__card--lead .featured__visual--contain {
+    min-height: 0;
+    padding: 1rem 0.75rem;
+}
+
+.featured__visual--contain img,
+.featured__card--lead .featured__visual--contain img {
+    width: auto;
+    max-width: min(240px, 72%);
+    height: 320px;
+    object-fit: contain;
+    object-position: center;
+}
+
+.featured__visual--split,
+.featured__card--lead .featured__visual--split {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.7rem;
+    min-height: 0;
+}
+
+.featured__desk,
+.featured__card--lead .featured__visual--split .featured__desk {
+    width: auto;
+    max-width: min(100%, 560px);
+    height: auto;
+    object-fit: contain;
+    object-position: center;
+}
+
+.featured__phones {
+    display: flex;
+    gap: 0.45rem;
+}
+
+.featured__phones img,
+.featured__card--lead .featured__visual--split .featured__phones img {
+    width: 128px;
+    height: 260px;
+    max-width: none;
+    object-fit: cover;
+    object-position: top center;
+}
+
+.featured-views {
+    display: grid;
+    gap: 0.75rem;
+    margin-top: 0.85rem;
+}
+
+.featured-views__desk {
+    width: auto;
+    max-width: min(100%, 640px);
+    height: auto;
+    margin: 0 auto;
+    object-fit: contain;
+    object-position: center;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+}
+
+.featured-views__phones {
+    display: flex;
+    justify-content: center;
+    gap: 0.75rem;
+}
+
+.featured-views__phones img {
+    width: min(46%, 190px);
+    height: auto;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+}
+
 .featured__placeholder {
     position: absolute;
     inset: 0;
@@ -472,6 +549,33 @@ html.featured-lock body {
     .featured__visual img,
     .featured__card--lead .featured__visual img {
         height: 168px;
+    }
+
+    .featured__visual--contain img,
+    .featured__card--lead .featured__visual--contain img {
+        height: 280px;
+    }
+
+    .featured__visual--split,
+    .featured__card--lead .featured__visual--split {
+        flex-direction: column;
+        gap: 0.55rem;
+    }
+
+    .featured__desk,
+    .featured__card--lead .featured__visual--split .featured__desk {
+        max-width: 100%;
+        height: auto;
+    }
+
+    .featured__phones {
+        justify-content: center;
+    }
+
+    .featured__phones img,
+    .featured__card--lead .featured__visual--split .featured__phones img {
+        width: 96px;
+        height: 190px;
     }
 
     .featured-dialog {

@@ -9,10 +9,18 @@ window.FEATURED_PROJECTS = [
         highlights: [
             "8 bounded contexts (DDD)",
             "Offline-first PWA",
-            "Bluetooth thermal printing"
+            "Bluetooth thermal printing",
+            "More than 60 Swagger routes"
         ],
         summary: "I designed and developed, end to end, a route-sales and distributed-inventory system for Vidali, a food-products SMB whose sellers sell directly to stores from delivery vans. The system covers the whole daily cycle: stock assignment, dispatch authorization, sales on the route, customer registration, offline synchronization, and the end-of-day reconciliation of cash and inventory.",
-        image: "",
+        views: {
+            desk: { src: "./assets/img/sellers/desk.png", alt: "Supervisor desktop" },
+            card: { src: "./assets/img/sellers/2.png", alt: "Seller home" },
+            mobile: [
+                { src: "./assets/img/sellers/1.png", alt: "Seller login" },
+                { src: "./assets/img/sellers/2.png", alt: "Seller home" }
+            ]
+        },
         impact: [
             {
                 label: "Operational Digitalization",
@@ -74,7 +82,7 @@ window.FEATURED_PROJECTS = [
             },
             {
                 label: "Quality Assurance",
-                text: "Tested API endpoints with Insomnia and kept version control with Git and GitHub."
+                text: "Documented the REST API in Swagger as YAML, with more than 60 routes, and used that spec to test the endpoints. Version control stayed on Git and GitHub."
             }
         ],
         leadership: [
@@ -108,10 +116,10 @@ window.FEATURED_PROJECTS = [
             "Cloudinary",
             "Domain-Driven Design",
             "REST APIs",
+            "Swagger",
             "Docker",
             "Git",
-            "GitHub",
-            "Insomnia"
+            "GitHub"
         ]
     },
     {

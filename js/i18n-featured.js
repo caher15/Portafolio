@@ -7,8 +7,17 @@ window.FEATURED_ES = {
         highlights: [
             "8 contextos acotados (DDD)",
             "PWA que funciona sin conexión",
-            "Impresión térmica por Bluetooth"
+            "Impresión térmica por Bluetooth",
+            "Más de 60 rutas en Swagger"
         ],
+        views: {
+            desk: { src: "./assets/img/sellers/desk.png", alt: "Escritorio del supervisor" },
+            card: { src: "./assets/img/sellers/2.png", alt: "Inicio del vendedor" },
+            mobile: [
+                { src: "./assets/img/sellers/1.png", alt: "Inicio de sesión del vendedor" },
+                { src: "./assets/img/sellers/2.png", alt: "Inicio del vendedor" }
+            ]
+        },
         summary: "Diseñé y desarrollé de inicio a fin un sistema de ventas en ruta e inventario distribuido para Vidali, una pyme de alimentos cuyos vendedores venden directamente en tiendas desde camionetas de reparto. El sistema cubre todo el ciclo del día: asignación de mercancía, autorización de salida, ventas en ruta, registro de clientes, sincronización sin conexión y el cierre del día de efectivo e inventario.",
         impact: [
             {
@@ -71,7 +80,7 @@ window.FEATURED_ES = {
             },
             {
                 label: "Aseguramiento de calidad",
-                text: "Probé los endpoints de la API con Insomnia y llevé el control de versiones con Git y GitHub."
+                text: "Documenté la API REST en Swagger como YAML, con más de 60 rutas, y usé esa especificación para probar los endpoints. El control de versiones quedó en Git y GitHub."
             }
         ],
         leadership: [
@@ -105,10 +114,10 @@ window.FEATURED_ES = {
             "Cloudinary",
             "Diseño orientado al dominio",
             "APIs REST",
+            "Swagger",
             "Docker",
             "Git",
-            "GitHub",
-            "Insomnia"
+            "GitHub"
         ]
     },
     podiatry: {

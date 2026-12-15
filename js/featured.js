@@ -82,10 +82,30 @@
         return panel;
     }
 
+    function shotImg(shot, className) {
+        var img = el("img", className);
+        img.src = shot.src;
+        img.alt = shot.alt || "";
+        return img;
+    }
+
+    function splitVisual(views) {
+        var visual = el("div", "featured__visual featured__visual--split");
+        var phones = el("div", "featured__phones");
+        visual.appendChild(shotImg(views.desk, "featured__desk"));
+        phones.appendChild(shotImg(views.card || views.mobile[views.mobile.length - 1]));
+        visual.appendChild(phones);
+        return visual;
+    }
+
     function visualFor(project) {
+        if (project.views && project.views.desk && project.views.mobile) {
+            return splitVisual(project.views);
+        }
         var visual = el("div", "featured__visual");
         if (project.image) {
             visual.classList.add("featured__visual--photo");
+            if (project.imageFit === "contain") visual.classList.add("featured__visual--contain");
             var img = el("img");
             img.src = project.image;
             img.alt = project.title;
@@ -142,6 +162,28 @@
         return card;
     }
 
+    function viewGallery(views) {
+        var wrap = el("div", "featured-views");
+        var phones = el("div", "featured-views__phones");
+        wrap.appendChild(shotImg(views.desk, "featured-views__desk"));
+        views.mobile.forEach(function (shot) {
+            phones.appendChild(shotImg(shot));
+        });
+        wrap.appendChild(phones);
+        return wrap;
+    }
+
+    function shotGallery(images) {
+        var gallery = el("div", "timeline__gallery timeline__gallery--pair");
+        images.forEach(function (shot) {
+            var img = el("img");
+            img.src = shot.src;
+            img.alt = shot.alt || "";
+            gallery.appendChild(img);
+        });
+        return gallery;
+    }
+
     function detailBlock(heading, items) {
         if (!items || !items.length) return null;
         var section = el("section", "featured-dialog__block");
@@ -180,6 +222,8 @@
 
         summary = el("p", "featured-dialog__summary", project.summary);
         content.appendChild(summary);
+        if (project.views && project.views.desk && project.views.mobile) content.appendChild(viewGallery(project.views));
+        else if (project.images && project.images.length) content.appendChild(shotGallery(project.images));
 
         block = detailBlock(text("featured.impact", "Project Impact"), project.impact);
         if (block) content.appendChild(block);
